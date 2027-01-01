@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useDrag, useDragDropManager, useDrop, useDragLayer } from 'react-dnd';
 
 const Dnd: React.FC = () => {
-  const [collected, drag, dragPreview] = useDrag(() => ({
+  const [collected, drag] = useDrag(() => ({
     type: 'abc',
     item: { id: '123' },
     collect(monitor) {
@@ -47,12 +47,22 @@ const Dnd: React.FC = () => {
           롤로로로로라러
         </div>
       ) : ( */}
-      <div ref={drag} className="p-10 border">
+      <div
+        ref={(element) => {
+          drag(element);
+        }}
+        className="p-10 border"
+      >
         이 놈을 드래그하세요!
         {JSON.stringify(collected)}
       </div>
       {/* )} */}
-      <div ref={drop} className="p-10 bg-slate-50">
+      <div
+        ref={(element) => {
+          drop(element);
+        }}
+        className="p-10 bg-slate-50"
+      >
         두롭다운
       </div>
       <span>dropCollected</span>
