@@ -1,4 +1,4 @@
-import { ReactElement, useCallback, useEffect, useState } from 'react';
+import { ReactElement, useCallback, useEffect } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import ElfsightPage from './pages/ElfsightPage';
 import SveltePage from './pages/SveltePage';
@@ -6,8 +6,6 @@ import TestPage1 from './pages/TestPage1';
 import TestPage2 from './pages/TestPage2';
 
 function App(): ReactElement {
-  const [count, setCount] = useState(0);
-
   const c = useCallback(async () => {
     return fetch('https://www.naver.com/aslkdjfasdfio/asd/f');
   }, []);
